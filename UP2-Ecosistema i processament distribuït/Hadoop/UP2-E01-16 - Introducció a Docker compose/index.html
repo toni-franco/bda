@@ -1,0 +1,1387 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../UP2-E01-15%20-%20Introducci%C3%B3%20a%20Docker/">
+      
+      
+        <link rel="next" href="../UP2-E01-20%20-%20Instal%C2%B7lar%20Hadoop%20amb%20Docker/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+    
+    
+      
+        <title>UP2 E01 16 Introducció a Docker compose - BDA</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="light-blue" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#1-installacio-de-docker-compose" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="BDA" class="md-header__button md-logo" aria-label="BDA" data-md-component="logo">
+      
+  <img src="../../../assets/icon.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            BDA
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              UP2 E01 16   Introducció a Docker compose
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="BDA" class="md-nav__button md-logo" aria-label="BDA" data-md-component="logo">
+      
+  <img src="../../../assets/icon.png" alt="logo">
+
+    </a>
+    BDA
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Introducci%C3%B3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducció
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UP1 Arquitectura i emmagatzemament distribuït
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UP1 Arquitectura i emmagatzemament distribuït
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../UP1-Arquitectura%20i%20emmagatzemament%20distribu%C3%AFt/01-Introducci%C3%B3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducció
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../UP1-Arquitectura%20i%20emmagatzemament%20distribu%C3%AFt/E01-01%20-%20Introducci%C3%B3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exercici E01-01 - Introducció
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../UP1-Arquitectura%20i%20emmagatzemament%20distribu%C3%AFt/E01-02%20-%20Arquitectures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    E01-02 - Arquitectures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../UP1-Arquitectura%20i%20emmagatzemament%20distribu%C3%AFt/E01-03%20Comparar%20formats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    E01-03 Comparar formats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UP2 Ecosistema i processament distribuït
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UP2 Ecosistema i processament distribuït
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Introducci%C3%B3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducció
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hadoop
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Hadoop
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10%20Introducci%C3%B3%20a%20Hadoop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducció a Hadoop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UP2-E01-10%20-%20Instal%C2%B7lar%20Hadoop%20en%20Linux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UP2-E01-10 - Instal·lació pseudodistribuida hadoop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UP2-E01-15%20-%20Introducci%C3%B3%20a%20Docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instal.lació de Docker compose
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UP2 E01 16   Introducció a Docker compose
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UP2 E01 16   Introducció a Docker compose
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="En aquesta pàgina">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      En aquesta pàgina
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-installacio-de-docker-compose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Instal.lació de Docker compose
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Instal.lació de Docker compose">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#passos-per-a-installar-docker-i-docker-compose-en-debian-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Passos per a instal·lar Docker i Docker Compose en Debian 12
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comprovacio-rapida-amb-docker-compose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comprovació ràpida amb docker compose
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-ordres-basiques-de-docker-compose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Ordres Bàsiques de Docker Compose
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Ordres Bàsiques de Docker Compose">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cicle-de-vida-de-laplicacio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cicle de Vida de l'Aplicació
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gestio-i-monitoratge-de-serveis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gestió i Monitoratge de Serveis
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-ordres-basiques-de-docker-compose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Ordres Bàsiques de Docker Compose
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-exemple-practic-de-docker-composeyml-amb-ubuntu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Exemple Pràctic de docker-compose.yml amb Ubuntu
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Exemple Pràctic de docker-compose.yml amb Ubuntu">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#estructura-del-proyecto-y-puesta-en-marcha" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estructura del proyecto y puesta en marcha
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-convertir-a-docker-run-el-ejercicio-anterior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Convertir a Docker run el ejercicio anterior
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-reflexiona-sobre-la-orquestacio-de-contenidors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Reflexiona sobre la orquestació de contenidors.
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UP2-E01-20%20-%20Instal%C2%B7lar%20Hadoop%20amb%20Docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UP2-E01-20 - Instal·lar Hadoop amb Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UP2-E01-30%20Configurar%20cluster/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UP2 E01 30 Configurar cluster
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UP2-E01-40%20Treballant%20amb%20HDFS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UP2-E01-40 Treballant amb HDFS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UP2-E01-50%20Hadoop%203.5%20amb%20Docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UP2-E01-50 Hadoop 3.5 amb Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="En aquesta pàgina">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      En aquesta pàgina
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-installacio-de-docker-compose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Instal.lació de Docker compose
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Instal.lació de Docker compose">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#passos-per-a-installar-docker-i-docker-compose-en-debian-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Passos per a instal·lar Docker i Docker Compose en Debian 12
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comprovacio-rapida-amb-docker-compose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comprovació ràpida amb docker compose
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-ordres-basiques-de-docker-compose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Ordres Bàsiques de Docker Compose
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Ordres Bàsiques de Docker Compose">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cicle-de-vida-de-laplicacio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cicle de Vida de l'Aplicació
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gestio-i-monitoratge-de-serveis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gestió i Monitoratge de Serveis
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-ordres-basiques-de-docker-compose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Ordres Bàsiques de Docker Compose
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-exemple-practic-de-docker-composeyml-amb-ubuntu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Exemple Pràctic de docker-compose.yml amb Ubuntu
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Exemple Pràctic de docker-compose.yml amb Ubuntu">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#estructura-del-proyecto-y-puesta-en-marcha" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estructura del proyecto y puesta en marcha
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-convertir-a-docker-run-el-ejercicio-anterior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Convertir a Docker run el ejercicio anterior
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-reflexiona-sobre-la-orquestacio-de-contenidors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Reflexiona sobre la orquestació de contenidors.
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+  <h1>UP2 E01 16   Introducció a Docker compose</h1>
+
+<h2 id="1-installacio-de-docker-compose">1. Instal.lació de Docker compose</h2>
+<p>Per a instal·lar <strong>Docker Compose</strong> (el connector oficial <code>docker-compose-plugin</code>, que habilita l'ordre <code>docker compose</code>) en <strong>Debian 12 (Bookworm)</strong>, el més recomanable és configurar el repositori oficial de Docker i instal·lar Docker Engine juntament amb el connector.</p>
+<h3 id="passos-per-a-installar-docker-i-docker-compose-en-debian-12">Passos per a instal·lar Docker i Docker Compose en Debian 12</h3>
+<p><strong>1.Eliminar paquets antics o en conflicte:</strong>2 min.</p>
+<p>Si tens versions antigues o paquets no oficials de Docker/Compose instal·lats, elimina'ls primer per a evitar conflictes:</p>
+<pre><code class="language-bash">for pkg in docker.io docker-doc docker-compose podman-docker containerd runc; do
+  sudo apt remove -y &quot;$pkg&quot;
+done
+</code></pre>
+<p><em>Verificació:</em> Executa <code>apt policy docker.io</code> i comprova que no figura com a instal·lat.</p>
+<p><strong>2.Afegir la clau GPG i el repositori oficial de Docker:</strong>3 min.</p>
+<p>Instal·la els paquets necessaris per a <code>apt</code> sobre HTTPS, descarrega la clau GPG oficial de Docker i afig el repositori corresponent a <code>bookworm</code>:</p>
+<pre><code class="language-Bash">sudo apt update
+sudo apt install -y ca-certificates curl gnupg
+
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/debian/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+
+echo &quot;deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/debian $(. /etc/os-release &amp;&amp; echo &quot;$VERSION_CODENAME&quot;) stable&quot; | sudo tee /etc/apt/sources.list.d/docker.list &gt; /dev/null
+
+sudo apt update
+</code></pre>
+<p><em>Verificació:</em> En executar <code>sudo apt update</code>, hauries de veure línies apuntant a <code>[https://download.docker.com/linux/debian](https://download.docker.com/linux/debian) bookworm InRelease</code> sense errors de signatura.</p>
+<p><strong>3.Instal·lar Docker Engine i Docker Compose plugin:</strong> 3 min.</p>
+<p>Instal·la el motor de Docker, la CLI, <code>containerd</code>, <code>buildx</code> i el connector de Compose:</p>
+<pre><code class="language-Bash">sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+</code></pre>
+<p><em>Verificació:</em> Executa <code>docker compose version</code> i <code>sudo systemctl status docker</code> per a confirmar que el connector respon i el servei està actiu (<code>active (running)</code>).</p>
+<p><strong>4.Executar Docker sense sudo (opcional però recomanat):</strong>2 min.</p>
+<p>Afig el teu usuari actual al grup <code>docker</code> per a llançar ordres <code>docker compose</code> sense posar <code>sudo</code> davant:</p>
+<pre><code class="language-Bash">sudo usermod -aG docker &quot;$USER&quot;
+newgrp docker
+</code></pre>
+<p><em>Verificació:</em> Executa <code>docker compose version</code> sense <code>sudo</code> i comprova que torna la versió instal·lada sense errors de permisos en <code>/var/run/docker.sock</code>.</p>
+<h3 id="comprovacio-rapida-amb-docker-compose">Comprovació ràpida amb <code>docker compose</code></h3>
+<p>Pots verificar que tot funciona creant un directori de prova amb un fitxer <code>compose.yaml</code> senzill:</p>
+<pre><code class="language-Bash">mkdir -p ~/prova-compose &amp;&amp; cd ~/prova-compose
+cat &lt;&lt; 'EOF' &gt; compose.yaml
+services:
+  web:
+    image: nginx:alpine
+    ports:
+      - &quot;8080:80&quot;
+EOF
+docker compose up -d
+docker compose ps
+</code></pre>
+<p>Si obris <code>http://localhost:8080</code> (o <code>http://&lt;IP_DEL_TEU_DEBIAN&gt;:8080</code>), hauries de veure la pàgina de benvinguda d'Nginx. Per a detindre'l i esborrar el contenidor, executa <code>docker compose down</code>.</p>
+<p>Captura pantalla al obrir el port http://localhost:8080/ Fitxer: UP2-E01-16-01.png</p>
+<h2 id="2-ordres-basiques-de-docker-compose">2. Ordres Bàsiques de Docker Compose</h2>
+<p><strong>Docker Compose</strong> permet definir i executar aplicacions multicontenidor mitjançant un fitxer de configuració anomenat <code>docker-compose.yml</code> (o <code>compose.yaml</code>).</p>
+<blockquote>
+<p><strong>Nota:</strong> En les versions modernes de Docker, l'ordre s'escriu amb un espai (<code>docker compose</code>) en lloc d'un guió (<code>docker-compose</code>).</p>
+</blockquote>
+<h3 id="cicle-de-vida-de-laplicacio">Cicle de Vida de l'Aplicació</h3>
+<p>Aquestes ordres s'han d'executar dins del directori on es troba el fitxer <code>docker-compose.yml</code>.</p>
+<ul>
+<li><strong>Crear i arrencar tots els serveis definits:</strong></li>
+</ul>
+<p><code>bash
+  docker compose up -d</code></p>
+<ul>
+<li><code>-d</code>: Executa els serveis en segon pla.</li>
+<li>
+<p><code>--build</code>: Força la reconstrucció de les imatges abans d'arrencar.</p>
+</li>
+<li>
+<p><strong>Aturar i eliminar contenidors i xarxes creades per <code>up</code>:</strong></p>
+</li>
+</ul>
+<p><code>bash
+  docker compose down</code></p>
+<ul>
+<li>
+<p><code>-v</code> (o <code>--volumes</code>): Elimina també els volums declarats (compte: es perdran les dades!).</p>
+</li>
+<li>
+<p><strong>Aturar i arrencar serveis sense eliminar-los:</strong></p>
+</li>
+</ul>
+<p><code>bash
+  docker compose stop
+  docker compose start
+  docker compose restart</code></p>
+<h3 id="gestio-i-monitoratge-de-serveis">Gestió i Monitoratge de Serveis</h3>
+<ul>
+<li><strong>Veure l'estat dels contenidors del projecte actual:</strong></li>
+</ul>
+<p><code>bash
+  docker compose ps</code></p>
+<ul>
+<li><strong>Veure els logs de tots els serveis (o d'un en concret):</strong></li>
+</ul>
+<p><code>bash
+  docker compose logs -f
+  docker compose logs -f &lt;nom_servei&gt;</code></p>
+<ul>
+<li><strong>Executar una ordre dins d'un servei en execució:</strong></li>
+</ul>
+<p><code>bash
+  docker compose exec &lt;nom_servei&gt; /bin/bash</code></p>
+<ul>
+<li><strong>Construir o reconstruir les imatges dels serveis:</strong></li>
+</ul>
+<p><code>bash
+  docker compose build</code></p>
+<ul>
+<li><strong>Descarregar les últimes versions de les imatges del fitxer:</strong></li>
+</ul>
+<p><code>bash
+  docker compose pull</code></p>
+<h2 id="3-ordres-basiques-de-docker-compose">3. Ordres Bàsiques de Docker Compose</h2>
+<p>Executa aquestes ordres des del directori on es troba el fitxer <code>docker-compose.yml</code>:</p>
+<pre><code class="language-Bash">docker compose up -d --build   # Construeix (si cal) i arrenca els serveis en segon pla
+docker compose ps              # Consulta l'estat dels contenidors
+docker compose logs -f         # Segueix els logs en temps real
+docker compose exec ubuntu_dev /bin/bash  # Entra al terminal del servei ubuntu_dev
+docker compose stop            # Atura els serveis sense esborrar contenidors
+docker compose down            # Atura i elimina contenidors i xarxes creades
+docker compose down -v         # Elimina també els volums declarats (atenció: pèrdua de dades)
+</code></pre>
+<h2 id="4-exemple-practic-de-docker-composeyml-amb-ubuntu">4. Exemple Pràctic de <code>docker-compose.yml</code> amb Ubuntu</h2>
+<p>Dada la url: <a href="https://anderfernandez.com/blog/tutorial-docker-compose">https://anderfernandez.com/blog/tutorial-docker-compose</a> se entrega un  fichero yaml y todos los ficheros necesarios para el ejercicio que explica, siendo la aplicación (application) una web con ubuntu y php con nginx que se conecta a la BD (sin usar una api ) y añade una fila a una tabla.</p>
+<p>El proyecto utiliza <strong>Ubuntu 24.04</strong> con <strong>Nginx + PHP-FPM</strong> para conectarse directamente mediante <strong>PDO</strong> a una base de datos <strong>MySQL</strong> (<code>tienda_db</code>) e insertar filas en la tabla <code>pedidos</code> sin necesidad de API intermedia</p>
+<p>Se t'entrega un fitxer zip UP2-E01-16.zip</p>
+<h3 id="estructura-del-proyecto-y-puesta-en-marcha">Estructura del proyecto y puesta en marcha</h3>
+<p>Al descomprimir el archivo <code>.zip</code>, obtendrás esta jerarquía:</p>
+<p>Plaintext</p>
+<pre><code>docker_compose_ubuntu_php_nginx_mysql/
+├── docker-compose.yml
+├── application/
+│   ├── Dockerfile
+│   ├── index.php
+│   ├── nginx.conf
+│   └── start.sh
+└── db/
+    └── init.sql
+</code></pre>
+<p>Para levantarlo desde la terminal dentro de la carpeta <code>docker_compose_ubuntu_php_nginx_mysql</code>:</p>
+<ol>
+<li>
+<p>Construye las imágenes y arranca ambos contenedores en segundo plano:</p>
+<p><code>Bash
+docker compose up -d --build</code></p>
+</li>
+<li>
+<p>Abre en tu navegador <strong><code>http://localhost:8080</code></strong> para ver la tabla <code>pedidos</code> y añadir nuevas filas directamente a MySQL.</p>
+</li>
+<li>
+<p>Para detener y limpiar los contenedores (añade <code>-v</code> si quieres borrar también los datos del volumen):</p>
+<p><code>Bash
+docker compose down</code></p>
+</li>
+</ol>
+<p>Fitxer: UP2-E01-16-06.png</p>
+<h2 id="5-convertir-a-docker-run-el-ejercicio-anterior">5. Convertir a Docker run el ejercicio anterior</h2>
+<p>Para replicar exactamente la configuración de tu <code>docker-compose.yml</code> usando comandos individuales de Docker, ejecuta estos pasos en orden desde la carpeta raíz de tu proyecto:</p>
+<ol>
+<li>Crear la red y el volumen</li>
+</ol>
+<p>Primero crea la red puente (<code>bridge</code>) y el volumen persistente para que ambos contenedores puedan comunicarse usando sus nombres (<code>db</code> y <code>application</code>):</p>
+<pre><code class="language-bash">docker network create app_network
+docker volume create db_data
+</code></pre>
+<ol>
+<li>Levantar el contenedor de la base de datos (<code>db</code>)</li>
+</ol>
+<p>Este comando descarga MySQL 8.0, configura las variables de entorno, monta el volumen y vincula tu script inicial:</p>
+<pre><code class="language-bash">docker run -d \
+  --name mysql_db \
+  --network app_network \
+  --network-alias db \
+  --restart always \
+  -p 3306:3306 \
+  -e MYSQL_ROOT_PASSWORD=rootpassword \
+  -e MYSQL_DATABASE=tienda_db \
+  -e MYSQL_USER=usuario_web \
+  -e MYSQL_PASSWORD=password123 \
+  -v db_data:/var/lib/mysql \
+  -v &quot;$(pwd)/db/init.sql:/docker-entrypoint-initdb.d/init.sql&quot; \
+  mysql:8.0
+</code></pre>
+<p><em>(Nota: <code>--network-alias db</code> permite que tu aplicación encuentre la base de datos usando el host <code>db</code>, igual que en Compose).</em></p>
+<ol>
+<li>Construir y levantar la aplicación (<code>application</code>)</li>
+</ol>
+<p>Como en tu archivo original usas <code>build:</code>, primero debes construir la imagen a partir de tu <code>Dockerfile</code> y luego ejecutar el contenedor:</p>
+<pre><code class="language-bash"># 1. Construir la imagen local
+docker build -t ubuntu_php_nginx_img -f ./application/Dockerfile ./application
+
+# 2. Ejecutar el contenedor
+docker run -d \
+  --name ubuntu_php_nginx_app \
+  --network app_network \
+  --network-alias application \
+  --restart always \
+  -p 8080:80 \
+  -e DB_HOST=db \
+  -e DB_NAME=tienda_db \
+  -e DB_USER=usuario_web \
+  -e DB_PASS=password123 \
+  ubuntu_php_nginx_img
+</code></pre>
+<p>Diferencia clave respecto a Docker Compose</p>
+<p>La directiva <code>depends_on</code> no existe de forma nativa en <code>docker run</code>. Si necesitas asegurarte de que MySQL esté listo antes de iniciar tu aplicación, espera unos segundos entre el paso 2 y el paso 3 para que termine la inicialización de la base de datos.</p>
+<p>Fitxer: UP2-E01-16-07.png</p>
+<h2 id="6-reflexiona-sobre-la-orquestacio-de-contenidors">6. Reflexiona sobre la orquestació de contenidors.</h2>
+<p>Crea un document amb la reflexió i puja-lo a aules amb les captures d'abans.</p>
+<p>Fitxer: UP2-E01-16-08.pdf</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.expand"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

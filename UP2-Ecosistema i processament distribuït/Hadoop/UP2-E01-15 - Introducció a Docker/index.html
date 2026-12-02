@@ -12,7 +12,7 @@
         <link rel="prev" href="../UP2-E01-10%20-%20Instal%C2%B7lar%20Hadoop%20en%20Linux/">
       
       
-        <link rel="next" href="../UP2-E01-20%20-%20Instal%C2%B7lar%20Hadoop%20amb%20Docker/">
+        <link rel="next" href="../UP2-E01-16%20-%20Introducci%C3%B3%20a%20Docker%20compose/">
       
       
         
@@ -678,6 +678,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../UP2-E01-16%20-%20Introducci%C3%B3%20a%20Docker%20compose/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UP2 E01 16   Introducció a Docker compose
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../UP2-E01-20%20-%20Instal%C2%B7lar%20Hadoop%20amb%20Docker/" class="md-nav__link">
         
   
@@ -1039,68 +1067,6 @@ docker compose ps
   docker system prune -a --volumes</code></p>
 <hr />
 <hr />
-<h2 id="2-ordres-basiques-de-docker-compose">2. Ordres Bàsiques de Docker Compose</h2>
-<p><strong>Docker Compose</strong> permet definir i executar aplicacions multicontenidor mitjançant un fitxer de configuració anomenat <code>docker-compose.yml</code> (o <code>compose.yaml</code>).</p>
-<blockquote>
-<p><strong>Nota:</strong> En les versions modernes de Docker, l'ordre s'escriu amb un espai (<code>docker compose</code>) en lloc d'un guió (<code>docker-compose</code>).</p>
-</blockquote>
-<h3 id="cicle-de-vida-de-laplicacio">Cicle de Vida de l'Aplicació</h3>
-<p>Aquestes ordres s'han d'executar dins del directori on es troba el fitxer <code>docker-compose.yml</code>.</p>
-<ul>
-<li><strong>Crear i arrencar tots els serveis definits:</strong></li>
-</ul>
-<p><code>bash
-  docker compose up -d</code></p>
-<ul>
-<li><code>-d</code>: Executa els serveis en segon pla.</li>
-<li>
-<p><code>--build</code>: Força la reconstrucció de les imatges abans d'arrencar.</p>
-</li>
-<li>
-<p><strong>Aturar i eliminar contenidors i xarxes creades per <code>up</code>:</strong></p>
-</li>
-</ul>
-<p><code>bash
-  docker compose down</code></p>
-<ul>
-<li>
-<p><code>-v</code> (o <code>--volumes</code>): Elimina també els volums declarats (compte: es perdran les dades!).</p>
-</li>
-<li>
-<p><strong>Aturar i arrencar serveis sense eliminar-los:</strong></p>
-</li>
-</ul>
-<p><code>bash
-  docker compose stop
-  docker compose start
-  docker compose restart</code></p>
-<h3 id="gestio-i-monitoratge-de-serveis">Gestió i Monitoratge de Serveis</h3>
-<ul>
-<li><strong>Veure l'estat dels contenidors del projecte actual:</strong></li>
-</ul>
-<p><code>bash
-  docker compose ps</code></p>
-<ul>
-<li><strong>Veure els logs de tots els serveis (o d'un en concret):</strong></li>
-</ul>
-<p><code>bash
-  docker compose logs -f
-  docker compose logs -f &lt;nom_servei&gt;</code></p>
-<ul>
-<li><strong>Executar una ordre dins d'un servei en execució:</strong></li>
-</ul>
-<p><code>bash
-  docker compose exec &lt;nom_servei&gt; /bin/bash</code></p>
-<ul>
-<li><strong>Construir o reconstruir les imatges dels serveis:</strong></li>
-</ul>
-<p><code>bash
-  docker compose build</code></p>
-<ul>
-<li><strong>Descarregar les últimes versions de les imatges del fitxer:</strong></li>
-</ul>
-<p><code>bash
-  docker compose pull</code></p>
 <h2 id="practica-utilitzan-la-imatge-dubuntu">Pràctica utilitzan la imatge d'Ubuntu</h2>
 <p>Aquí tens el tutorial actualitzat incorporant exemples pràctics que utilitzen la imatge d'<strong>Ubuntu</strong> (<code>ubuntu:24.04</code> / <code>ubuntu:latest</code>), tant en l'execució de contenidors, la creació d'imatges amb <code>Dockerfile</code> com en la configuració amb <code>Docker Compose</code></p>
 <h2 id="1-ordres-basiques-amb-la-imatge-dubuntu">1. Ordres Bàsiques amb la Imatge d'Ubuntu</h2>
@@ -1229,6 +1195,68 @@ CMD [&quot;python3&quot;, &quot;app.py&quot;]
 <p><code>docker build -t meua_imatge:v1 .</code></p>
 <p><code>docker run -it -p 5000:5000 --name meu_contenidor meua_imatge:v1</code></p>
 <p>Captura imatge: Fitxer: UP2-E01-15-05.png</p>
+<h2 id="2-ordres-basiques-de-docker-compose">2. Ordres Bàsiques de Docker Compose</h2>
+<p><strong>Docker Compose</strong> permet definir i executar aplicacions multicontenidor mitjançant un fitxer de configuració anomenat <code>docker-compose.yml</code> (o <code>compose.yaml</code>).</p>
+<blockquote>
+<p><strong>Nota:</strong> En les versions modernes de Docker, l'ordre s'escriu amb un espai (<code>docker compose</code>) en lloc d'un guió (<code>docker-compose</code>).</p>
+</blockquote>
+<h3 id="cicle-de-vida-de-laplicacio">Cicle de Vida de l'Aplicació</h3>
+<p>Aquestes ordres s'han d'executar dins del directori on es troba el fitxer <code>docker-compose.yml</code>.</p>
+<ul>
+<li><strong>Crear i arrencar tots els serveis definits:</strong></li>
+</ul>
+<p><code>bash
+  docker compose up -d</code></p>
+<ul>
+<li><code>-d</code>: Executa els serveis en segon pla.</li>
+<li>
+<p><code>--build</code>: Força la reconstrucció de les imatges abans d'arrencar.</p>
+</li>
+<li>
+<p><strong>Aturar i eliminar contenidors i xarxes creades per <code>up</code>:</strong></p>
+</li>
+</ul>
+<p><code>bash
+  docker compose down</code></p>
+<ul>
+<li>
+<p><code>-v</code> (o <code>--volumes</code>): Elimina també els volums declarats (compte: es perdran les dades!).</p>
+</li>
+<li>
+<p><strong>Aturar i arrencar serveis sense eliminar-los:</strong></p>
+</li>
+</ul>
+<p><code>bash
+  docker compose stop
+  docker compose start
+  docker compose restart</code></p>
+<h3 id="gestio-i-monitoratge-de-serveis">Gestió i Monitoratge de Serveis</h3>
+<ul>
+<li><strong>Veure l'estat dels contenidors del projecte actual:</strong></li>
+</ul>
+<p><code>bash
+  docker compose ps</code></p>
+<ul>
+<li><strong>Veure els logs de tots els serveis (o d'un en concret):</strong></li>
+</ul>
+<p><code>bash
+  docker compose logs -f
+  docker compose logs -f &lt;nom_servei&gt;</code></p>
+<ul>
+<li><strong>Executar una ordre dins d'un servei en execució:</strong></li>
+</ul>
+<p><code>bash
+  docker compose exec &lt;nom_servei&gt; /bin/bash</code></p>
+<ul>
+<li><strong>Construir o reconstruir les imatges dels serveis:</strong></li>
+</ul>
+<p><code>bash
+  docker compose build</code></p>
+<ul>
+<li><strong>Descarregar les últimes versions de les imatges del fitxer:</strong></li>
+</ul>
+<p><code>bash
+  docker compose pull</code></p>
 <h2 id="3-ordres-basiques-de-docker-compose">3. Ordres Bàsiques de Docker Compose</h2>
 <p>Executa aquestes ordres des del directori on es troba el fitxer <code>docker-compose.yml</code>:</p>
 <pre><code class="language-Bash">docker compose up -d --build   # Construeix (si cal) i arrenca els serveis en segon pla
